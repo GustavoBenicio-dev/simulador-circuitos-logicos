@@ -18,9 +18,9 @@ O objetivo do projeto foi aplicar conceitos de álgebra booleana, portas lógica
 
 ## 🛠 Tecnologias utilizadas
 
-- HTML5
-- CSS3
-- JavaScript (Vanilla)
+- HTML
+- CSS
+- JavaScript
 
 ## 🎯 Funcionalidades
 
