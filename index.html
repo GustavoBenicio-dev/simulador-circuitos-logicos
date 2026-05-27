@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+        <head>
+        <!-- Seção de cabeçalho: contém metadados e configurações, não aparece visualmente -->
+
+    <meta charset="UTF-8">
+    <!-- Define a codificação UTF-8, permitindo acentos e caracteres especiais -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Configura o viewport para responsividade em dispositivos móveis -->
+
+    <title>Simulador de Circuitos Lógicos</title>
+    <!-- Texto que aparece na aba do navegador -->
+
+    <link rel="stylesheet" href="style.css">
+    <!-- Importa o arquivo de estilos externo style.css -->
+
+        </head>
+        <!-- Fecha a seção de cabeçalho -->
+
+<body>
+<!-- Início do conteúdo visível da página -->
+
+    <header>
+    <!-- Cabeçalho visual da aplicação com título, subtítulo e decoração de circuito -->
+
+        <div class="header-circuit">
+        <!-- Container da decoração SVG de circuito ao fundo do cabeçalho -->
+
+            <svg width="100%" height="100%" viewBox="0 0 1200 120" preserveAspectRatio="none"
+                style="position:absolute;top:0;left:0;opacity:0.07;pointer-events:none">
+            <!-- SVG decorativo com linhas de circuito; opacity baixa para ficar sutil -->
+
+                <line x1="0" y1="60" x2="200" y2="60" stroke="#58a6ff" stroke-width="1"/>
+                <circle cx="200" cy="60" r="3" fill="#58a6ff"/>
+                <line x1="200" y1="60" x2="200" y2="30" stroke="#58a6ff" stroke-width="1"/>
+                <line x1="200" y1="30" x2="350" y2="30" stroke="#58a6ff" stroke-width="1"/>
+                <circle cx="350" cy="30" r="3" fill="#58a6ff"/>
+                <line x1="350" y1="30" x2="350" y2="60" stroke="#58a6ff" stroke-width="1"/>
+                <line x1="350" y1="60" x2="500" y2="60" stroke="#58a6ff" stroke-width="1"/>
+                <circle cx="500" cy="60" r="3" fill="#58a6ff"/>
+                <line x1="500" y1="60" x2="500" y2="90" stroke="#58a6ff" stroke-width="1"/>
+                <line x1="500" y1="90" x2="700" y2="90" stroke="#58a6ff" stroke-width="1"/>
+                <circle cx="700" cy="90" r="3" fill="#58a6ff"/>
+                <line x1="700" y1="90" x2="700" y2="30" stroke="#58a6ff" stroke-width="1"/>
+                <line x1="700" y1="30" x2="850" y2="30" stroke="#58a6ff" stroke-width="1"/>
+                <circle cx="850" cy="30" r="3" fill="#58a6ff"/>
+                <line x1="850" y1="30" x2="850" y2="60" stroke="#58a6ff" stroke-width="1"/>
+                <line x1="850" y1="60" x2="1000" y2="60" stroke="#58a6ff" stroke-width="1"/>
+                <circle cx="1000" cy="60" r="3" fill="#58a6ff"/>
+                <line x1="1000" y1="60" x2="1000" y2="20" stroke="#58a6ff" stroke-width="1"/>
+                <line x1="1000" y1="20" x2="1200" y2="20" stroke="#58a6ff" stroke-width="1"/>
+                <!-- Linhas e círculos formando traçado decorativo de circuito impresso -->
+
+            </svg>
+
+        </div>
+        <!-- Fecha o container da decoração SVG -->
+
+        <div class="header-badge">SIMULADOR EDUCACIONAL</div>
+        <!-- Badge superior indicando o tipo de ferramenta -->
+
+        <h1>⚡ Simulador de Circuitos Lógicos</h1>
+        <!-- Título principal da página com ícone de raio -->
+
+        <p>Circuitos Combinacionais e Sequenciais — Matemática Computacional Aplicada</p>
+        <!-- Subtítulo descrevendo o contexto acadêmico do projeto -->
+
+        <div class="header-tags">
+        <!-- Container das tags de tecnologias e conceitos do projeto -->
+
+            <span class="header-tag">AND · OR · NOT</span>
+            <!-- Tag das portas lógicas básicas -->
+
+            <span class="header-tag">NAND · NOR · XOR</span>
+            <!-- Tag das portas lógicas compostas -->
+
+            <span class="header-tag">Flip-Flops</span>
+            <!-- Tag dos circuitos sequenciais -->
+
+            <span class="header-tag">Álgebra Booleana</span>
+            <!-- Tag do conteúdo matemático -->
+
+        </div>
+        <!-- Fecha o container das tags -->
+
+    </header>
+    <!-- Fecha o cabeçalho visual -->
+
+<div class="tabs">
+    <!-- Container da barra de navegação com as quatro abas -->
+
+    <button class="tab active" onclick="showTab('educativo')">
+        <!-- Botão da primeira aba; "active" define ela como selecionada inicialmente -->
+        📚 Conteúdo Educativo
+    </button>
+
+    <button class="tab" onclick="showTab('como-usar')">
+        <!-- Botão da segunda aba; inativa por padrão -->
+        🚀 Como Usar
+    </button>
+
+    <button class="tab" onclick="showTab('combinacional')">
+        <!-- Botão da terceira aba; inativa por padrão -->
+        Portas Lógicas
+    </button>
+
+    <button class="tab" onclick="showTab('expressao')">
+        <!-- Botão da quarta aba; inativa por padrão -->
+        Expressão Booleana
+    </button>
+
+    <button class="tab" onclick="showTab('sequencial')">
+        <!-- Botão da quinta aba; inativa por padrão -->
+        Sequencial (Flip-Flops)
+    </button>
+
+</div>
+<!-- Fecha o container das abas -->
+
+    <!-- ================================================================
+        ABA 1: PORTAS LÓGICAS COMBINACIONAIS
+        ================================================================ -->
+    <div id="tab-combinacional" class="panel">
+    <!-- Painel da aba Combinacional; -->
+
+        <div class="card">
+        <!-- Cartão de seleção de porta e controle de entradas -->
+
+            <p class="section-title">Selecione a porta lógica</p>
+            <!-- Rótulo da seção de seleção de portas -->
+
+            <div class="gate-grid" id="gate-grid"></div>
+            <!-- Grade de cards das portas lógicas; preenchida pelo JavaScript -->
+
+            <hr>
+            <!-- Linha separadora entre seleção da porta e controle de entradas -->
+
+            <p class="section-title">Entradas (clique para alternar 0 ↔ 1)</p>
+            <!-- Instrução para o usuário interagir com as entradas -->
+
+            <div id="inputs-area" class="toggle-group"></div>
+            <!-- Container dos botões de toggle das entradas; preenchido pelo JavaScript -->
+
+            <div id="comb-result" class="result-box">
+            <!-- Caixa que exibe o resultado da porta lógica -->
+
+                <p style="font-size:0.75rem;color:#8b949e;margin-bottom:4px">Saída (S)</p>
+                <!-- Rótulo pequeno acima do valor de saída -->
+
+                <div class="result-val" id="comb-out">—</div>
+                <!-- Valor da saída (0 ou 1); atualizado pelo JavaScript em tempo real -->
+
+            </div>
+            <!-- Fecha a caixa de resultado -->
+
+        </div>
+        <!-- Fecha o cartão de seleção e entradas -->
+
+        <div class="card">
+        <!-- Cartão de visualização dos diagramas e expressão booleana -->
+
+            <p class="section-title">Circuito de chaveamento (comutação)</p>
+            <!-- Rótulo do diagrama de chaves — representa a lógica com interruptores -->
+
+            <p style="font-size:0.8rem;color:#8b949e;margin-bottom:0.8rem">
+                Chaves <strong style="color:#3fb950">verdes</strong> estão fechadas (1) e
+                <strong style="color:#f85149">vermelhas</strong> estão abertas (0).
+                A lâmpada acende quando a saída é 1.
+            </p>
+            <!-- Legenda explicando como interpretar o diagrama de chaveamento -->
+
+            <div id="switching-area" style="overflow-x:auto"></div>
+            <!-- Container onde o diagrama SVG de chaveamento será desenhado pelo JavaScript -->
+
+            <hr>
+            <!-- Separador entre chaveamento e circuito IEEE -->
+
+            <p class="section-title">Representação do circuito (símbolo IEEE)</p>
+            <!-- Rótulo indicando que o diagrama usa o símbolo padronizado IEEE -->
+
+            <div id="circuit-area" style="overflow-x:auto"></div>
+            <!-- Container onde o diagrama SVG IEEE do circuito será desenhado pelo JavaScript -->
+
+            <hr>
+            <!-- Separador entre circuito e expressão booleana -->
+
+            <p class="section-title">Expressão booleana</p>
+            <!-- Rótulo da seção da expressão booleana -->
+
+            <div class="expr-box" id="comb-expr">—</div>
+            <!-- Texto da expressão booleana (ex: "A AND B = 1"); atualizado pelo JavaScript -->
+
+        </div>
+        <!-- Fecha o cartão de diagramas e expressão -->
+
+        <div class="card">
+        <!-- Cartão da tabela verdade com passo a passo -->
+
+            <p class="section-title">Tabela verdade — clique em qualquer 0 ou 1 nas entradas para editar</p>
+            <!-- Rótulo explicando que as células de entrada são clicáveis -->
+
+            <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start">
+            <!-- Container flexível com a tabela à esquerda e o passo a passo à direita -->
+
+                <div style="flex:1;min-width:200px;overflow-x:auto" id="truth-table-area"></div>
+                <!-- Container da tabela verdade; gerada automaticamente pelo JavaScript -->
+
+                <div style="flex:1;min-width:260px" id="step-by-step-area"></div>
+                <!-- Container do passo a passo explicativo; gerado pelo JavaScript -->
+
+            </div>
+            <!-- Fecha o container flexível -->
+
+        </div>
+        <!-- Fecha o cartão da tabela verdade -->
+
+    </div>
+    <!-- Fecha o painel Combinacional -->
+
+    <!-- ================================================================
+        ABA 2: EXPRESSÃO BOOLEANA
+        ================================================================ -->
+    <div id="tab-expressao" class="panel">
+    <!-- Painel da aba Expressão Booleana; oculto inicialmente -->
+
+        <div class="card">
+        <!-- Cartão de entrada da expressão booleana -->
+
+            <p class="section-title">Digite a expressão booleana</p>
+            <!-- Rótulo da seção de entrada -->
+
+            <label>Use letras maiúsculas para variáveis (A, B, C...) e os operadores: AND, OR, NOT, XOR, NAND, NOR</label>
+            <!-- Instrução de sintaxe aceita pelo simulador -->
+
+            <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+            <!-- Container flexível com campo de texto e botão calcular -->
+
+                <input type="text" id="bool-input" style="flex:1;min-width:200px"
+                    placeholder="ex: (A AND B) OR NOT C"
+                    value="(A AND B) OR NOT C">
+                <!-- Campo de digitação da expressão; valor inicial como exemplo -->
+
+                <button class="primary" onclick="evalExpr()">Calcular ↗</button>
+                <!-- Botão que dispara o cálculo; chama a função evalExpr() -->
+
+            </div>
+            <!-- Fecha o container do campo e botão -->
+
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px">
+            <!-- Container dos botões de atalho para inserir operadores -->
+
+                <button onclick="insertOp('AND')">AND</button>
+                <!-- Botão de atalho para inserir o operador AND no campo de texto -->
+
+                <button onclick="insertOp('OR')">OR</button>
+                <!-- Botão de atalho para inserir o operador OR -->
+
+                <button onclick="insertOp('NOT ')">NOT</button>
+                <!-- Botão de atalho para inserir o operador NOT -->
+
+                <button onclick="insertOp('XOR')">XOR</button>
+                <!-- Botão de atalho para inserir o operador XOR -->
+
+                <button onclick="insertOp('NAND')">NAND</button>
+                <!-- Botão de atalho para inserir o operador NAND -->
+
+                <button onclick="insertOp('NOR')">NOR</button>
+                <!-- Botão de atalho para inserir o operador NOR -->
+
+                <button onclick="insertOp('(')"> ( </button>
+                <!-- Botão de atalho para inserir parêntese de abertura -->
+
+                <button onclick="insertOp(')')"> ) </button>
+                <!-- Botão de atalho para inserir parêntese de fechamento -->
+
+            </div>
+            <!-- Fecha o container dos botões de atalho -->
+
+        </div>
+        <!-- Fecha o cartão de entrada da expressão -->
+
+        <div id="expr-result-area" class="card" style="display:none">
+        <!-- Cartão de resultado; fica oculto até o usuário calcular uma expressão -->
+
+            <p class="section-title">Controle das variáveis</p>
+            <!-- Rótulo dos botões de toggle das variáveis da expressão -->
+
+            <div id="expr-vars-area" class="toggle-group"></div>
+            <!-- Botões de toggle gerados dinamicamente para cada variável encontrada -->
+
+            <div class="result-box" style="margin-bottom:1rem">
+            <!-- Caixa de resultado em tempo real -->
+
+                <p style="font-size:0.75rem;color:#8b949e;margin-bottom:4px">Saída para os valores atuais</p>
+                <!-- Rótulo acima do valor de saída em tempo real -->
+
+                <div class="result-val" id="expr-live-out">—</div>
+                <!-- Valor de saída atualizado em tempo real conforme o usuário alterna as variáveis -->
+
+            </div>
+            <!-- Fecha a caixa de resultado em tempo real -->
+
+            <p class="section-title">Expressão normalizada</p>
+            <!-- Rótulo da expressão após ser interpretada e normalizada -->
+
+            <div class="expr-box" id="expr-normalized">—</div>
+            <!-- Exibe a expressão em formato padronizado pelo JavaScript -->
+
+            <hr>
+            <!-- Separador entre expressão normalizada e tabela verdade -->
+
+            <p class="section-title">Tabela verdade completa</p>
+            <!-- Rótulo da tabela verdade da expressão digitada -->
+
+            <div id="expr-truth-area" style="overflow-x:auto"></div>
+            <!-- Container da tabela verdade da expressão; gerada pelo JavaScript -->
+
+        </div>
+        <!-- Fecha o cartão de resultado da expressão -->
+
+    </div>
+    <!-- Fecha o painel Expressão Booleana -->
+
+    <!-- ================================================================
+        ABA 3: SEQUENCIAL (FLIP-FLOPS)
+        ================================================================ -->
+    <div id="tab-sequencial" class="panel">
+    <!-- Painel da aba Sequencial; oculto inicialmente -->
+
+        <div class="card">
+        <!-- Cartão de controle do flip-flop -->
+
+            <p class="section-title">Escolha o tipo de flip-flop</p>
+            <!-- Rótulo para seleção do tipo de flip-flop -->
+
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1rem">
+            <!-- Container dos botões de seleção dos tipos de flip-flop -->
+
+                <button id="btn-sr" class="ff-active" onclick="selectFF('SR')">SR Flip-Flop</button>
+                <!-- Botão SR; começa selecionado com a classe "ff-active" -->
+
+                <button id="btn-d" onclick="selectFF('D')">D Flip-Flop</button>
+                <!-- Botão D Flip-Flop; inativo por padrão -->
+
+                <button id="btn-jk" onclick="selectFF('JK')">JK Flip-Flop</button>
+                <!-- Botão JK Flip-Flop; inativo por padrão -->
+
+            </div>
+            <!-- Fecha o container dos botões de seleção -->
+
+            <div id="ff-desc"
+                style="font-size:0.85rem;color:#8b949e;background:#0d1117;padding:10px 14px;border-radius:8px;margin-bottom:1rem">
+            </div>
+            <!-- Descrição didática do flip-flop selecionado; atualizada pelo JavaScript -->
+
+            <hr>
+            <!-- Separador entre seleção e entradas -->
+
+            <p class="section-title">Entradas</p>
+            <!-- Rótulo dos botões de toggle das entradas do flip-flop -->
+
+            <div id="ff-inputs" class="toggle-group"></div>
+            <!-- Botões de toggle gerados dinamicamente conforme o tipo de flip-flop -->
+
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+            <!-- Container dos botões de clock e reset -->
+
+                <button onclick="ffClock()" class="primary">⏱ Clock (borda de subida)</button>
+                <!-- Botão que simula uma borda de subida do clock; chama ffClock() -->
+
+                <button onclick="ffReset()">↺ Reset</button>
+                <!-- Botão que reinicia o flip-flop para Q=0; chama ffReset() -->
+
+            </div>
+            <!-- Fecha o container dos botões de clock e reset -->
+
+            <div class="flip-state">
+            <!-- Container que exibe os estados Q e Q-barra do flip-flop -->
+
+                <div>
+                <!-- Container do estado Q -->
+
+                    <p style="font-size:0.75rem;color:#8b949e;margin-bottom:4px">Estado Q</p>
+                    <!-- Rótulo do estado Q -->
+
+                    <div class="state-bit" id="ff-q">0</div>
+                    <!-- Valor atual de Q; atualizado pelo JavaScript -->
+
+                </div>
+                <!-- Fecha o container do estado Q -->
+
+                <div>
+                <!-- Container do estado Q-barra -->
+
+                    <p style="font-size:0.75rem;color:#8b949e;margin-bottom:4px">Estado Q̄ (complemento)</p>
+                    <!-- Rótulo do estado Q-barra -->
+
+                    <div class="state-bit" id="ff-qbar">1</div>
+                    <!-- Valor atual de Q-barra; sempre o inverso de Q -->
+
+                </div>
+                <!-- Fecha o container do estado Q-barra -->
+
+                <div id="ff-invalid" style="display:none">
+                <!-- Badge de estado inválido; visível apenas quando SR tem S=R=1 -->
+
+                    <span class="badge badge-red">⚠ Estado inválido (S=R=1)</span>
+                    <!-- Alerta de estado inválido para o flip-flop SR -->
+
+                </div>
+                <!-- Fecha o container do badge inválido -->
+
+            </div>
+            <!-- Fecha o container dos estados Q e Q-barra -->
+
+            <div id="ff-log-area" style="margin-top:1.2rem"></div>
+            <!-- Container do histórico de transições; preenchido pelo JavaScript -->
+
+        </div>
+        <!-- Fecha o cartão de controle do flip-flop -->
+
+        <div class="card">
+        <!-- Cartão com tabela de transição e diagramas do flip-flop -->
+
+            <p class="section-title">Tabela de transição de estados</p>
+            <!-- Rótulo da tabela de transição do flip-flop -->
+
+            <div id="ff-table-area" style="overflow-x:auto"></div>
+            <!-- Container da tabela de transição; gerada pelo JavaScript -->
+
+            <hr>
+            <!-- Separador entre tabela e diagrama do bloco -->
+
+            <p class="section-title">Representação do circuito</p>
+            <!-- Rótulo do diagrama SVG do bloco do flip-flop -->
+
+            <div id="ff-circuit"></div>
+            <!-- Container do diagrama SVG do bloco do flip-flop; desenhado pelo JavaScript -->
+
+            <hr>
+            <!-- Separador entre diagrama do bloco e diagrama de estados -->
+
+            <p class="section-title">Diagrama de estados</p>
+            <!-- Rótulo do diagrama de bolhas com as transições possíveis -->
+
+            <p style="font-size:0.8rem;color:#8b949e;margin-bottom:0.8rem">
+                As bolhas representam os estados possíveis (Q=0 e Q=1).
+                A bolha <strong style="color:#58a6ff">azul</strong> indica o estado atual.
+                As setas mostram as condições que causam cada transição.
+            </p>
+            <!-- Legenda explicando como interpretar o diagrama de estados -->
+
+            <div id="ff-states-diagram" style="overflow-x:auto"></div>
+            <!-- Container do diagrama de estados; gerado pelo JavaScript -->
+
+        </div>
+        <!-- Fecha o cartão de tabela e diagramas -->
+
+    </div>
+    <!-- Fecha o painel Sequencial -->
+
+    <!-- ================================================================
+        ABA 4: CONTEÚDO EDUCATIVO
+        ================================================================ -->
+    <div id="tab-educativo" class="panel active">
+    <!-- Painel da aba Educativa; "active" o torna visível inicialmente -->
+
+        <div class="card">
+        <!-- Cartão de introdução geral sobre circuitos lógicos -->
+
+            <p class="section-title">O que são circuitos lógicos?</p>
+            <!-- Título da seção introdutória -->
+
+            <p class="edu-text">
+                Circuitos lógicos são a base de todos os computadores e dispositivos digitais.
+                Eles processam informações usando apenas dois estados:
+                <strong class="highlight">0 (falso/desligado)</strong>
+                e <strong class="highlight">1 (verdadeiro/ligado)</strong>.
+            </p>
+            <!-- Parágrafo explicando o conceito fundamental de circuitos lógicos -->
+
+            <p class="edu-text">
+                Toda operação que um computador realiza — somar números, comparar valores,
+                armazenar dados — é feita combinando essas operações simples de 0 e 1.
+            </p>
+            <!-- Contextualiza a importância prática dos circuitos lógicos -->
+
+            <div class="card">
+            <!-- Cartão da tabela interativa educativa aninhado dentro do card de introdução -->
+
+                <p class="section-title">🧪 Tabela Interativa — Experimente você mesmo</p>
+                <!-- Título da seção da tabela interativa -->
+
+                <p class="edu-text">
+                    Escolha uma porta lógica e defina os valores das entradas.
+                    A saída <strong class="highlight">S</strong> será calculada automaticamente.
+                    Clique em qualquer <strong>0</strong> ou <strong>1</strong> para alterá-lo —
+                    os valores são mantidos mesmo ao trocar de porta!
+                </p>
+                <!-- Instrução explicando o que o usuário pode fazer e que os valores persistem -->
+
+                <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:1.5rem">
+                <!-- Container dos seletores de porta e número de variáveis -->
+
+                    <div>
+
+                        <label>Porta lógica</label>
+                        <!-- Rótulo do seletor de porta -->
+
+                        <select id="inter-gate" onchange="onInterGateChange()">
+                        <!-- Menu de seleção da porta; ao mudar chama onInterGateChange() -->
+
+                            <option value="AND">AND</option>
+                            <option value="OR">OR</option>
+                            <option value="NOT">NOT</option>
+                            <option value="NAND">NAND</option>
+                            <option value="NOR">NOR</option>
+                            <option value="XOR">XOR</option>
+                            <option value="XNOR">XNOR</option>
+                        </select>
+                        <!-- Opções de porta disponíveis -->
+
+                    </div>
+
+                    <div>
+
+                        <label>Número de variáveis</label>
+                        <!-- Rótulo do seletor de variáveis -->
+
+                        <select id="inter-vars" onchange="onInterVarsChange()">
+                        <!-- Menu de seleção do número de variáveis; ao mudar chama onInterVarsChange() -->
+
+                            <option value="2">2 variáveis (A, B)</option>
+                            <option value="3">3 variáveis (A, B, C)</option>
+                        </select>
+                        <!-- Opções de 2 ou 3 variáveis -->
+
+                    </div>
+
+                </div>
+                <!-- Fecha o container dos seletores -->
+
+                <div id="inter-inputs-area" style="margin-bottom:1.5rem"></div>
+                <!-- Container da tabela interativa; preenchido pelo JavaScript -->
+
+                <div id="inter-result" class="result-box" style="display:none">
+                <!-- Caixa de resultado da tabela interativa; mantida no HTML mas oculta -->
+
+                    <p style="font-size:0.75rem;color:#8b949e;margin-bottom:4px">
+                        Saída (S) para os valores escolhidos
+                    </p>
+                    <!-- Rótulo do resultado -->
+
+                    <div class="result-val" id="inter-out">—</div>
+                    <!-- Valor da saída calculado automaticamente -->
+
+                    <div class="expr-box" id="inter-expr" style="margin-top:10px">—</div>
+                    <!-- Expressão booleana correspondente aos valores escolhidos -->
+
+                </div>
+                <!-- Fecha a caixa de resultado -->
+
+            </div>
+            <!-- Fecha o cartão da tabela interativa -->
+
+        </div>
+        <!-- Fecha o cartão de introdução -->
+
+        <div class="card">
+        <!-- Cartão das portas lógicas com explicações didáticas -->
+
+            <p class="section-title">Portas Lógicas Básicas</p>
+            <!-- Título da seção de portas lógicas -->
+
+            <div class="edu-gate-list">
+            <!-- Grade de itens com cada porta lógica explicada -->
+
+                <div class="edu-gate-item">
+                <!-- Item da porta AND -->
+
+                    <div class="edu-gate-header">
+                        <span class="edu-sym">AND</span>
+                        <span class="edu-tag">Conjunção</span>
+                    </div>
+                    <!-- Cabeçalho com nome e termo matemático da porta -->
+
+                    <p class="edu-text">
+                        A saída é <strong class="highlight">1</strong> somente quando
+                        <strong>todas</strong> as entradas são 1. É como duas chaves em série:
+                        a luz só acende se as duas estiverem ligadas.
+                    </p>
+                    <!-- Explicação com analogia do mundo real -->
+
+                    <div class="edu-formula">A AND B = A · B</div>
+                    <!-- Notação matemática da porta AND -->
+
+                    <div class="edu-truth">
+                    <!-- Mini tabela verdade estática da porta AND -->
+
+                        <table>
+                            <tr><th>A</th><th>B</th><th>S</th></tr>
+                            <!-- Cabeçalho da mini tabela verdade -->
+                            <tr><td>0</td><td>0</td><td class="out0">0</td></tr>
+                            <tr><td>0</td><td>1</td><td class="out0">0</td></tr>
+                            <tr><td>1</td><td>0</td><td class="out0">0</td></tr>
+                            <tr><td>1</td><td>1</td><td class="out1">1</td></tr>
+                            <!-- Todas as combinações possíveis para a porta AND -->
+                        </table>
+
+                    </div>
+                    <!-- Fecha a mini tabela verdade -->
+
+                </div>
+                <!-- Fecha o item da porta AND -->
+
+                <div class="edu-gate-item">
+                <!-- Item da porta OR -->
+
+                    <div class="edu-gate-header">
+                        <span class="edu-sym">OR</span>
+                        <span class="edu-tag">Disjunção</span>
+                    </div>
+
+                    <p class="edu-text">
+                        A saída é <strong class="highlight">1</strong> quando
+                        <strong>pelo menos uma</strong> entrada é 1. Como duas chaves em paralelo:
+                        a luz acende se qualquer uma estiver ligada.
+                    </p>
+
+                    <div class="edu-formula">A OR B = A + B</div>
+                    <!-- Na álgebra booleana o sinal + representa o OR -->
+
+                    <div class="edu-truth">
+                        <table>
+                            <tr><th>A</th><th>B</th><th>S</th></tr>
+                            <tr><td>0</td><td>0</td><td class="out0">0</td></tr>
+                            <tr><td>0</td><td>1</td><td class="out1">1</td></tr>
+                            <tr><td>1</td><td>0</td><td class="out1">1</td></tr>
+                            <tr><td>1</td><td>1</td><td class="out1">1</td></tr>
+                        </table>
+                    </div>
+
+                </div>
+                <!-- Fecha o item da porta OR -->
+
+                <div class="edu-gate-item">
+                <!-- Item da porta NOT -->
+
+                    <div class="edu-gate-header">
+                        <span class="edu-sym">NOT</span>
+                        <span class="edu-tag">Negação</span>
+                    </div>
+
+                    <p class="edu-text">
+                        Inverte o valor da entrada. Se recebe <strong>0</strong> entrega
+                        <strong class="highlight">1</strong>, e vice-versa.
+                        É o inversor — a porta mais simples de todas.
+                    </p>
+
+                    <div class="edu-formula">NOT A = Ā</div>
+                    <!-- O traço sobre a letra representa negação na álgebra booleana -->
+
+                    <div class="edu-truth">
+                        <table>
+                            <tr><th>A</th><th>S</th></tr>
+                            <!-- Porta NOT tem apenas uma entrada -->
+                            <tr><td>0</td><td class="out1">1</td></tr>
+                            <tr><td>1</td><td class="out0">0</td></tr>
+                        </table>
+                    </div>
+
+                </div>
+                <!-- Fecha o item da porta NOT -->
+
+                <div class="edu-gate-item">
+                <!-- Item da porta NAND -->
+
+                    <div class="edu-gate-header">
+                        <span class="edu-sym">NAND</span>
+                        <span class="edu-tag">AND invertido</span>
+                    </div>
+
+                    <p class="edu-text">
+                        É o AND com a saída invertida. Chamada de
+                        <strong>porta universal</strong> pois qualquer circuito pode ser
+                        construído usando apenas portas NAND.
+                    </p>
+
+                    <div class="edu-formula">NAND = NOT (A · B)</div>
+
+                    <div class="edu-truth">
+                        <table>
+                            <tr><th>A</th><th>B</th><th>S</th></tr>
+                            <tr><td>0</td><td>0</td><td class="out1">1</td></tr>
+                            <tr><td>0</td><td>1</td><td class="out1">1</td></tr>
+                            <tr><td>1</td><td>0</td><td class="out1">1</td></tr>
+                            <tr><td>1</td><td>1</td><td class="out0">0</td></tr>
+                            <!-- Somente 1+1 gera saída 0 no NAND — inverso do AND -->
+                        </table>
+                    </div>
+
+                </div>
+                <!-- Fecha o item da porta NAND -->
+
+                <div class="edu-gate-item">
+                <!-- Item da porta NOR -->
+
+                    <div class="edu-gate-header">
+                        <span class="edu-sym">NOR</span>
+                        <span class="edu-tag">OR invertido</span>
+                    </div>
+
+                    <p class="edu-text">
+                        É o OR com a saída invertida. Assim como o NAND,
+                        também é uma <strong>porta universal</strong>.
+                    </p>
+
+                    <div class="edu-formula">NOR = NOT (A + B)</div>
+
+                    <div class="edu-truth">
+                        <table>
+                            <tr><th>A</th><th>B</th><th>S</th></tr>
+                            <tr><td>0</td><td>0</td><td class="out1">1</td></tr>
+                            <tr><td>0</td><td>1</td><td class="out0">0</td></tr>
+                            <tr><td>1</td><td>0</td><td class="out0">0</td></tr>
+                            <tr><td>1</td><td>1</td><td class="out0">0</td></tr>
+                            <!-- Somente 0+0 gera saída 1 no NOR — inverso do OR -->
+                        </table>
+                    </div>
+
+                </div>
+                <!-- Fecha o item da porta NOR -->
+
+                <div class="edu-gate-item">
+                <!-- Item da porta XOR -->
+
+                    <div class="edu-gate-header">
+                        <span class="edu-sym">XOR</span>
+                        <span class="edu-tag">OU Exclusivo</span>
+                    </div>
+
+                    <p class="edu-text">
+                        A saída é <strong class="highlight">1</strong> quando as entradas são
+                        <strong>diferentes</strong>. Muito usado em somadores binários
+                        e detectores de paridade.
+                    </p>
+
+                    <div class="edu-formula">XOR = A ⊕ B</div>
+                    <!-- O símbolo ⊕ representa o XOR na notação matemática -->
+
+                    <div class="edu-truth">
+                        <table>
+                            <tr><th>A</th><th>B</th><th>S</th></tr>
+                            <tr><td>0</td><td>0</td><td class="out0">0</td></tr>
+                            <tr><td>0</td><td>1</td><td class="out1">1</td></tr>
+                            <tr><td>1</td><td>0</td><td class="out1">1</td></tr>
+                            <tr><td>1</td><td>1</td><td class="out0">0</td></tr>
+                            <!-- Entradas iguais geram 0; entradas diferentes geram 1 -->
+                        </table>
+                    </div>
+
+                </div>
+                <!-- Fecha o item da porta XOR -->
+
+            </div>
+            <!-- Fecha a grade de portas lógicas -->
+
+        </div>
+        <!-- Fecha o cartão de portas lógicas -->
+
+        <div class="card">
+        <!-- Cartão das propriedades da Álgebra Booleana -->
+
+            <p class="section-title">Álgebra Booleana — Propriedades</p>
+            <!-- Título da seção de propriedades matemáticas -->
+
+            <div class="edu-props">
+            <!-- Grade das propriedades booleanas -->
+
+                <div class="edu-prop-item">
+                <!-- Item da propriedade Identidade -->
+
+                    <p class="edu-prop-title">Identidade</p>
+                    <!-- Nome da propriedade -->
+
+                    <div class="edu-formula">A + 0 = A</div>
+                    <!-- OR com 0 não altera o valor -->
+
+                    <div class="edu-formula">A · 1 = A</div>
+                    <!-- AND com 1 não altera o valor -->
+
+                </div>
+                <!-- Fecha o item Identidade -->
+
+                <div class="edu-prop-item">
+                <!-- Item da propriedade Anulação -->
+
+                    <p class="edu-prop-title">Anulação</p>
+
+                    <div class="edu-formula">A + 1 = 1</div>
+                    <!-- OR com 1 sempre resulta em 1 -->
+
+                    <div class="edu-formula">A · 0 = 0</div>
+                    <!-- AND com 0 sempre resulta em 0 -->
+
+                </div>
+                <!-- Fecha o item Anulação -->
+
+                <div class="edu-prop-item">
+                <!-- Item da propriedade Idempotência -->
+
+                    <p class="edu-prop-title">Idempotência</p>
+
+                    <div class="edu-formula">A + A = A</div>
+                    <!-- OR de um valor com ele mesmo retorna o mesmo valor -->
+
+                    <div class="edu-formula">A · A = A</div>
+                    <!-- AND de um valor com ele mesmo retorna o mesmo valor -->
+
+                </div>
+                <!-- Fecha o item Idempotência -->
+
+                <div class="edu-prop-item">
+                <!-- Item da propriedade Complemento -->
+
+                    <p class="edu-prop-title">Complemento</p>
+
+                    <div class="edu-formula">A + Ā = 1</div>
+                    <!-- OR de um valor com seu inverso sempre resulta em 1 -->
+
+                    <div class="edu-formula">A · Ā = 0</div>
+                    <!-- AND de um valor com seu inverso sempre resulta em 0 -->
+
+                </div>
+                <!-- Fecha o item Complemento -->
+
+                <div class="edu-prop-item">
+                <!-- Item das Leis de De Morgan -->
+
+                    <p class="edu-prop-title">De Morgan</p>
+
+                    <div class="edu-formula">NOT(A · B) = Ā + B̄</div>
+                    <!-- Primeira lei: negação do AND vira OR dos complementos -->
+
+                    <div class="edu-formula">NOT(A + B) = Ā · B̄</div>
+                    <!-- Segunda lei: negação do OR vira AND dos complementos -->
+
+                </div>
+                <!-- Fecha o item De Morgan -->
+
+                <div class="edu-prop-item">
+                <!-- Item da propriedade Dupla Negação -->
+
+                    <p class="edu-prop-title">Dupla Negação</p>
+
+                    <div class="edu-formula">NOT(NOT A) = A</div>
+                    <!-- Negar duas vezes retorna ao valor original -->
+
+                </div>
+                <!-- Fecha o item Dupla Negação -->
+
+            </div>
+            <!-- Fecha a grade de propriedades -->
+
+        </div>
+        <!-- Fecha o cartão de álgebra booleana -->
+
+        <div class="card">
+        <!-- Cartão sobre circuitos sequenciais e flip-flops -->
+
+            <p class="section-title">Circuitos Sequenciais — Flip-Flops</p>
+            <!-- Título da seção de flip-flops -->
+
+            <p class="edu-text">
+                Diferente dos circuitos combinacionais, os circuitos
+                <strong>sequenciais</strong> têm <strong class="highlight">memória</strong>:
+                a saída depende não só das entradas atuais, mas também do
+                <strong>estado anterior</strong>. O elemento básico é o <strong>Flip-Flop</strong>.
+            </p>
+            <!-- Explica a diferença fundamental entre combinacional e sequencial -->
+
+            <p class="edu-text">
+                O <strong>clock</strong> é um sinal que pulsa regularmente (0→1→0→1...)
+                e sincroniza quando o flip-flop deve atualizar seu estado.
+                A <strong>borda de subida</strong> (0→1) é o momento em que a transição ocorre.
+            </p>
+            <!-- Explica o conceito de clock e borda de subida -->
+
+            <div class="edu-gate-list">
+            <!-- Grade com os três tipos de flip-flop explicados -->
+
+                <div class="edu-gate-item">
+                <!-- Item do flip-flop SR -->
+
+                    <div class="edu-gate-header">
+                        <span class="edu-sym">SR</span>
+                        <span class="edu-tag">Set-Reset</span>
+                    </div>
+
+                    <p class="edu-text">
+                        O mais simples. <strong>S=1</strong> armazena 1 (Set).
+                        <strong>R=1</strong> armazena 0 (Reset). <strong>S=R=0</strong>
+                        mantém o estado. <strong class="highlight-red">S=R=1 é proibido</strong>
+                        pois gera estado indeterminado.
+                    </p>
+                    <!-- Explica cada combinação de entradas do SR -->
+
+                    <div class="edu-truth">
+                        <table>
+                            <tr><th>S</th><th>R</th><th>Q(t+1)</th></tr>
+                            <tr><td>0</td><td>0</td><td>Q (mantém)</td></tr>
+                            <tr><td>0</td><td>1</td><td class="out0">0</td></tr>
+                            <tr><td>1</td><td>0</td><td class="out1">1</td></tr>
+                            <tr><td>1</td><td>1</td><td class="out0">⚠ Inválido</td></tr>
+                            <!-- Tabela de transição do flip-flop SR -->
+                        </table>
+                    </div>
+
+                </div>
+                <!-- Fecha o item do SR -->
+
+                <div class="edu-gate-item">
+                <!-- Item do flip-flop D -->
+
+                    <div class="edu-gate-header">
+                        <span class="edu-sym">D</span>
+                        <span class="edu-tag">Data</span>
+                    </div>
+
+                    <p class="edu-text">
+                        O mais usado na prática. Na borda do clock, Q simplesmente
+                        assume o valor de <strong>D</strong>. Sem estados inválidos.
+                        Base dos registradores e memórias RAM.
+                    </p>
+
+                    <div class="edu-truth">
+                        <table>
+                            <tr><th>D</th><th>Q(t+1)</th></tr>
+                            <tr><td>0</td><td class="out0">0</td></tr>
+                            <tr><td>1</td><td class="out1">1</td></tr>
+                            <!-- Tabela simples: Q assume o valor de D -->
+                        </table>
+                    </div>
+
+                </div>
+                <!-- Fecha o item do D -->
+
+                <div class="edu-gate-item">
+                <!-- Item do flip-flop JK -->
+
+                    <div class="edu-gate-header">
+                        <span class="edu-sym">JK</span>
+                        <span class="edu-tag">Jack-Kilby</span>
+                    </div>
+
+                    <p class="edu-text">
+                        Evolução do SR que elimina o estado inválido.
+                        <strong>J=K=1</strong> causa <strong class="highlight">toggle</strong>
+                        (inverte Q). O mais completo dos três tipos.
+                    </p>
+
+                    <div class="edu-truth">
+                        <table>
+                            <tr><th>J</th><th>K</th><th>Q(t+1)</th></tr>
+                            <tr><td>0</td><td>0</td><td>Q (mantém)</td></tr>
+                            <tr><td>0</td><td>1</td><td class="out0">0</td></tr>
+                            <tr><td>1</td><td>0</td><td class="out1">1</td></tr>
+                            <tr><td>1</td><td>1</td><td class="highlight">Q̄ (toggle)</td></tr>
+                            <!-- J=K=1 é o toggle: inverte o estado atual de Q -->
+                        </table>
+                    </div>
+
+                </div>
+                <!-- Fecha o item do JK -->
+
+            </div>
+            <!-- Fecha a grade de flip-flops -->
+
+        </div>
+        <!-- Fecha o cartão sequencial -->
+
+    </div>
+    <!-- Fecha o painel Educativo -->
+
+    <!-- ================================================================
+        ABA 5: COMO USAR O SITE
+        ================================================================ -->
+<div id="tab-como-usar" class="panel">
+<!-- painel da aba de tutorial, oculto por padrão até ser clicado -->
+
+    <!-- CARD 1: visão geral -->
+    <div class="card">
+
+        <p class="section-title">O que é este site?</p>
+
+        <p class="edu-text">
+            Este é um <strong class="highlight">simulador interativo</strong> de circuitos lógicos
+            criado para a disciplina de Matemática Computacional. Você pode experimentar portas lógicas,
+            montar expressões booleanas e ver flip-flops funcionando — tudo no navegador, sem instalar nada.
+        </p>
+
+        <p class="edu-text">
+            Mesmo que você nunca tenha visto lógica digital antes, este guia vai te mostrar
+            exatamente o que clicar e o que esperar em cada parte do site.
+        </p>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:1rem">
+        <!-- grade de cartões resumindo cada aba -->
+
+            <div style="background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:1rem">
+                <div style="font-size:1.3rem;margin-bottom:6px">⚡</div>
+                <div style="font-size:0.85rem;font-weight:600;color:#79c0ff;margin-bottom:4px">Portas Lógicas</div>
+                <div style="font-size:0.8rem;color:#8b949e;line-height:1.5">
+                    Teste AND, OR, NOT e mais. Veja o resultado mudar em tempo real ao clicar nas entradas.
+                </div>
+            </div>
+
+            <div style="background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:1rem">
+                <div style="font-size:1.3rem;margin-bottom:6px">🔣</div>
+                <div style="font-size:0.85rem;font-weight:600;color:#79c0ff;margin-bottom:4px">Expressão Booleana</div>
+                <div style="font-size:0.8rem;color:#8b949e;line-height:1.5">
+                    Digite qualquer expressão com variáveis (A, B, C) e veja a tabela verdade gerada automaticamente.
+                </div>
+            </div>
+
+            <div style="background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:1rem">
+                <div style="font-size:1.3rem;margin-bottom:6px">🔁</div>
+                <div style="font-size:0.85rem;font-weight:600;color:#79c0ff;margin-bottom:4px">Flip-Flops</div>
+                <div style="font-size:0.8rem;color:#8b949e;line-height:1.5">
+                    Simule circuitos com memória. Clique no clock e veja o estado Q mudar conforme as entradas.
+                </div>
+            </div>
+
+            <div style="background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:1rem">
+                <div style="font-size:1.3rem;margin-bottom:6px">📚</div>
+                <div style="font-size:0.85rem;font-weight:600;color:#79c0ff;margin-bottom:4px">Conteúdo Educativo</div>
+                <div style="font-size:0.8rem;color:#8b949e;line-height:1.5">
+                    Explicações detalhadas de cada porta, álgebra booleana e flip-flops com tabelas e exemplos.
+                </div>
+            </div>
+
+        </div>
+        <!-- fecha a grade de resumo das abas -->
+
+    </div>
+    <!-- fecha card visão geral -->
+
+    <!-- CARD 2: conceito básico de 0 e 1 -->
+    <div class="card">
+
+        <p class="section-title">Antes de começar — o que é 0 e 1?</p>
+
+        <p class="edu-text">
+            Computadores só entendem dois estados: <strong class="highlight">ligado</strong> e
+            <strong style="color:#f85149;font-weight:600">desligado</strong>.
+            No simulador esses estados aparecem como <strong class="highlight">1</strong> e
+            <strong style="color:#f85149;font-weight:600">0</strong>.
+        </p>
+
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin:1rem 0">
+        <!-- dois cartões lado a lado mostrando 0 e 1 -->
+
+            <div style="flex:1;min-width:140px;background:#0d1117;border:2px solid rgba(63,185,80,0.4);border-radius:10px;padding:1rem;text-align:center">
+                <div style="font-size:2rem;font-family:monospace;font-weight:700;color:#3fb950">1</div>
+                <div style="font-size:0.8rem;color:#3fb950;margin-top:4px">HIGH · Ligado · Verdadeiro</div>
+                <div style="font-size:0.75rem;color:#8b949e;margin-top:6px">Ex: botão pressionado, luz acesa, tensão alta</div>
+            </div>
+
+            <div style="flex:1;min-width:140px;background:#0d1117;border:2px solid rgba(248,81,73,0.4);border-radius:10px;padding:1rem;text-align:center">
+                <div style="font-size:2rem;font-family:monospace;font-weight:700;color:#f85149">0</div>
+                <div style="font-size:0.8rem;color:#f85149;margin-top:4px">LOW · Desligado · Falso</div>
+                <div style="font-size:0.75rem;color:#8b949e;margin-top:6px">Ex: botão solto, luz apagada, tensão baixa</div>
+            </div>
+
+        </div>
+        <!-- fecha os cartões de 0 e 1 -->
+
+        <p class="edu-text" style="margin-bottom:0">
+            Uma <strong class="highlight">porta lógica</strong> é um componente que recebe esses valores
+            como entrada e devolve um resultado — como uma mini calculadora que só trabalha com 0 e 1.
+        </p>
+
+    </div>
+    <!-- fecha card conceito básico -->
+
+    <!-- CARD 3: guia da aba Portas Lógicas -->
+    <div class="card">
+
+        <p class="section-title">⚡ Como usar — Portas Lógicas</p>
+
+        <div style="display:flex;flex-direction:column;gap:12px">
+        <!-- lista de passos numerados -->
+
+            <div style="display:flex;gap:12px;align-items:flex-start">
+                <div style="min-width:28px;height:28px;border-radius:50%;background:#1f6feb;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">1</div>
+                <div>
+                    <div style="font-size:0.85rem;font-weight:600;color:#c9d1d9;margin-bottom:3px">Escolha uma porta lógica</div>
+                    <div style="font-size:0.8rem;color:#8b949e;line-height:1.5">
+                        Clique em um dos cards no topo (AND, OR, NOT, NAND, NOR, XOR, XNOR).
+                        O card selecionado ficará com borda azul.
+                    </div>
+                </div>
+            </div>
+
+            <div style="display:flex;gap:12px;align-items:flex-start">
+                <div style="min-width:28px;height:28px;border-radius:50%;background:#1f6feb;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">2</div>
+                <div>
+                    <div style="font-size:0.85rem;font-weight:600;color:#c9d1d9;margin-bottom:3px">Altere as entradas</div>
+                    <div style="font-size:0.8rem;color:#8b949e;line-height:1.5">
+                        Clique nos botões <strong style="color:#3fb950">A</strong> e
+                        <strong style="color:#3fb950">B</strong> para alternar entre 0 e 1.
+                        Verde = ligado (1), sem cor = desligado (0).
+                    </div>
+                </div>
+            </div>
+
+            <div style="display:flex;gap:12px;align-items:flex-start">
+                <div style="min-width:28px;height:28px;border-radius:50%;background:#1f6feb;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">3</div>
+                <div>
+                    <div style="font-size:0.85rem;font-weight:600;color:#c9d1d9;margin-bottom:3px">Veja o resultado</div>
+                    <div style="font-size:0.8rem;color:#8b949e;line-height:1.5">
+                        A saída <strong style="color:#79c0ff">S</strong> aparece em verde (1) ou vermelho (0).
+                        Os diagramas do circuito e a tabela verdade atualizam automaticamente.
+                    </div>
+                </div>
+            </div>
+
+            <div style="display:flex;gap:12px;align-items:flex-start">
+                <div style="min-width:28px;height:28px;border-radius:50%;background:#1f6feb;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">4</div>
+                <div>
+                    <div style="font-size:0.85rem;font-weight:600;color:#c9d1d9;margin-bottom:3px">Explore a tabela verdade</div>
+                    <div style="font-size:0.8rem;color:#8b949e;line-height:1.5">
+                        Clique em qualquer linha da tabela para selecionar aquela combinação de entradas.
+                        Você também pode clicar nos valores 0 e 1 dentro da tabela para editá-los.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <!-- fecha lista de passos -->
+
+        <div style="background:#0d1117;border:1px solid rgba(240,196,64,0.3);border-radius:8px;padding:12px 14px;margin-top:1rem">
+        <!-- dica extra em destaque amarelo -->
+            <span style="color:#f0c040;font-size:0.8rem">
+                💡 <strong>Dica:</strong> Role a página para baixo após selecionar uma porta —
+                o passo a passo explicativo mostra exatamente como o resultado foi calculado.
+            </span>
+        </div>
+
+    </div>
+    <!-- fecha card guia Portas Lógicas -->
+
+    <!-- CARD 4: guia da aba Expressão Booleana -->
+    <div class="card">
+
+        <p class="section-title">🔣 Como usar — Expressão Booleana</p>
+
+        <div style="display:flex;flex-direction:column;gap:12px">
+
+            <div style="display:flex;gap:12px;align-items:flex-start">
+                <div style="min-width:28px;height:28px;border-radius:50%;background:#1f6feb;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">1</div>
+                <div>
+                    <div style="font-size:0.85rem;font-weight:600;color:#c9d1d9;margin-bottom:3px">Digite uma expressão</div>
+                    <div style="font-size:0.8rem;color:#8b949e;line-height:1.5">
+                        Use letras maiúsculas para variáveis (A, B, C) e os operadores:
+                        <span style="font-family:monospace;color:#79c0ff">AND · OR · NOT · XOR · NAND · NOR</span>.
+                        Exemplo: <span style="font-family:monospace;color:#79c0ff">(A AND B) OR NOT C</span>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display:flex;gap:12px;align-items:flex-start">
+                <div style="min-width:28px;height:28px;border-radius:50%;background:#1f6feb;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">2</div>
+                <div>
+                    <div style="font-size:0.85rem;font-weight:600;color:#c9d1d9;margin-bottom:3px">Use os botões de atalho</div>
+                    <div style="font-size:0.8rem;color:#8b949e;line-height:1.5">
+                        Os botões abaixo do campo inserem os operadores automaticamente na posição do cursor.
+                        Não precisa digitar tudo manualmente.
+                    </div>
+                </div>
+            </div>
+
+            <div style="display:flex;gap:12px;align-items:flex-start">
+                <div style="min-width:28px;height:28px;border-radius:50%;background:#1f6feb;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">3</div>
+                <div>
+                    <div style="font-size:0.85rem;font-weight:600;color:#c9d1d9;margin-bottom:3px">Clique em Calcular (ou pressione Enter)</div>
+                    <div style="font-size:0.8rem;color:#8b949e;line-height:1.5">
+                        O site detecta automaticamente quais variáveis você usou e gera
+                        os botões de toggle e a tabela verdade completa.
+                    </div>
+                </div>
+            </div>
+
+            <div style="display:flex;gap:12px;align-items:flex-start">
+                <div style="min-width:28px;height:28px;border-radius:50%;background:#1f6feb;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">4</div>
+                <div>
+                    <div style="font-size:0.85rem;font-weight:600;color:#c9d1d9;margin-bottom:3px">Teste os valores em tempo real</div>
+                    <div style="font-size:0.8rem;color:#8b949e;line-height:1.5">
+                        Após calcular, alterne os valores das variáveis com os botões que aparecem
+                        e veja a saída mudar instantaneamente.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+    <!-- fecha card guia Expressão Booleana -->
+
+    <!-- CARD 5: guia da aba Flip-Flops -->
+    <div class="card">
+
+        <p class="section-title">🔁 Como usar — Sequencial (Flip-Flops)</p>
+
+        <p class="edu-text">
+            Flip-flops são diferentes das portas lógicas porque têm <strong class="highlight">memória</strong>:
+            o resultado depende não só das entradas atuais, mas do que aconteceu antes.
+        </p>
+
+        <div style="display:flex;flex-direction:column;gap:12px">
+
+            <div style="display:flex;gap:12px;align-items:flex-start">
+                <div style="min-width:28px;height:28px;border-radius:50%;background:#1f6feb;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">1</div>
+                <div>
+                    <div style="font-size:0.85rem;font-weight:600;color:#c9d1d9;margin-bottom:3px">Escolha o tipo de flip-flop</div>
+                    <div style="font-size:0.8rem;color:#8b949e;line-height:1.5">
+                        Clique em <strong style="color:#79c0ff">SR</strong>,
+                        <strong style="color:#79c0ff">D</strong> ou
+                        <strong style="color:#79c0ff">JK</strong>.
+                        Cada tipo tem entradas diferentes. Se for a primeira vez, comece pelo <strong style="color:#79c0ff">D</strong> — é o mais simples.
+                    </div>
+                </div>
+            </div>
+
+            <div style="display:flex;gap:12px;align-items:flex-start">
+                <div style="min-width:28px;height:28px;border-radius:50%;background:#1f6feb;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">2</div>
+                <div>
+                    <div style="font-size:0.85rem;font-weight:600;color:#c9d1d9;margin-bottom:3px">Configure as entradas</div>
+                    <div style="font-size:0.8rem;color:#8b949e;line-height:1.5">
+                        Clique nos botões de entrada (S, R, D, J ou K) para definir os valores
+                        que serão lidos no próximo pulso de clock.
+                    </div>
+                </div>
+            </div>
+
+            <div style="display:flex;gap:12px;align-items:flex-start">
+                <div style="min-width:28px;height:28px;border-radius:50%;background:#1f6feb;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">3</div>
+                <div>
+                    <div style="font-size:0.85rem;font-weight:600;color:#c9d1d9;margin-bottom:3px">Clique em Clock ↑</div>
+                    <div style="font-size:0.8rem;color:#8b949e;line-height:1.5">
+                        Cada clique simula uma <strong class="highlight">borda de subida do clock</strong>
+                        (o momento em que o flip-flop lê as entradas e decide o novo estado Q).
+                    </div>
+                </div>
+            </div>
+
+            <div style="display:flex;gap:12px;align-items:flex-start">
+                <div style="min-width:28px;height:28px;border-radius:50%;background:#1f6feb;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">4</div>
+                <div>
+                    <div style="font-size:0.85rem;font-weight:600;color:#c9d1d9;margin-bottom:3px">Observe Q e o histórico</div>
+                    <div style="font-size:0.8rem;color:#8b949e;line-height:1.5">
+                        O estado <strong style="color:#79c0ff">Q</strong> mostra o valor armazenado.
+                        O histórico abaixo registra cada transição para você acompanhar a sequência.
+                        Use <strong style="color:#79c0ff">↺ Reset</strong> para voltar ao início.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div style="background:#0d1117;border:1px solid rgba(248,81,73,0.3);border-radius:8px;padding:12px 14px;margin-top:1rem">
+        <!-- aviso sobre estado inválido do SR -->
+            <span style="color:#f85149;font-size:0.8rem">
+                ⚠️ <strong>Atenção no SR:</strong> se você colocar S=1 e R=1 ao mesmo tempo,
+                o simulador vai mostrar um alerta de estado inválido — isso é esperado e faz parte do aprendizado!
+            </span>
+        </div>
+
+    </div>
+    <!-- fecha card guia Flip-Flops -->
+
+    <!-- CARD 6: dicas gerais -->
+    <div class="card">
+
+        <p class="section-title">✅ Dicas gerais de uso</p>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">
+        <!-- grade de dicas -->
+
+            <div style="background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:12px">
+                <div style="font-size:0.8rem;font-weight:600;color:#f0c040;margin-bottom:6px">💡 Tabela verdade clicável</div>
+                <div style="font-size:0.78rem;color:#8b949e;line-height:1.5">
+                    Na aba Portas Lógicas, você pode clicar em qualquer linha da tabela verdade
+                    para selecionar aquela combinação diretamente.
+                </div>
+            </div>
+
+            <div style="background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:12px">
+                <div style="font-size:0.8rem;font-weight:600;color:#f0c040;margin-bottom:6px">💡 Valores persistem</div>
+                <div style="font-size:0.78rem;color:#8b949e;line-height:1.5">
+                    Ao trocar de porta lógica, os valores que você editou na tabela verdade
+                    são mantidos — você não perde o que estava testando.
+                </div>
+            </div>
+
+            <div style="background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:12px">
+                <div style="font-size:0.8rem;font-weight:600;color:#f0c040;margin-bottom:6px">💡 Enter no campo de expressão</div>
+                <div style="font-size:0.78rem;color:#8b949e;line-height:1.5">
+                    Na aba Expressão Booleana, não precisa clicar no botão Calcular —
+                    basta pressionar <strong style="color:#79c0ff">Enter</strong> no teclado.
+                </div>
+            </div>
+
+            <div style="background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:12px">
+                <div style="font-size:0.8rem;font-weight:600;color:#f0c040;margin-bottom:6px">💡 Diagrama de estados</div>
+                <div style="font-size:0.78rem;color:#8b949e;line-height:1.5">
+                    Na aba Flip-Flops, a bolha <strong style="color:#58a6ff">azul</strong>
+                    no diagrama de estados indica sempre onde você está agora (Q=0 ou Q=1).
+                </div>
+            </div>
+
+            <div style="background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:12px">
+                <div style="font-size:0.8rem;font-weight:600;color:#f0c040;margin-bottom:6px">💡 Sugestão de ordem</div>
+                <div style="font-size:0.78rem;color:#8b949e;line-height:1.5">
+                    Se é sua primeira vez: comece pelo
+                    <strong style="color:#79c0ff">Conteúdo Educativo</strong> para entender a teoria,
+                    depois vá para <strong style="color:#79c0ff">Portas Lógicas</strong> para praticar.
+                </div>
+            </div>
+
+            <div style="background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:12px">
+                <div style="font-size:0.8rem;font-weight:600;color:#f0c040;margin-bottom:6px">💡 Funciona no celular</div>
+                <div style="font-size:0.78rem;color:#8b949e;line-height:1.5">
+                    O site é responsivo — funciona bem em telas pequenas.
+                    Role a página para ver todos os diagramas e tabelas.
+                </div>
+            </div>
+
+        </div>
+        <!-- fecha grade de dicas -->
+
+    </div>
+    <!-- fecha card dicas gerais -->
+
+</div>
+<!-- fecha painel Como Usar -->
+
+    <script src="script.js"></script>
+    <!-- Importa o arquivo JavaScript externo script.js -->
+
+    </body>
+</html>

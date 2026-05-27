@@ -1,0 +1,1105 @@
+* {
+    box-sizing: border-box;
+    /* Faz padding e border serem incluídos na largura e altura dos elementos */
+    margin: 0;
+    /* Remove margens padrão de todos os elementos */
+    padding: 0;
+    /* Remove espaçamentos internos padrão de todos os elementos */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* Define a fonte principal com alternativas caso a primeira não esteja disponível */
+    background-color: #0d1117;
+    /* Cor de fundo escura — tema dark */
+    color: #c9d1d9;
+    /* Cor do texto padrão — cinza claro para boa leitura no fundo escuro */
+    min-height: 100vh;
+    /* Garante que o body ocupe pelo menos 100% da altura da janela */
+}
+
+header {
+    background: linear-gradient(135deg, #0d1117 0%, #161b22 50%, #1c2d3f 100%);
+    /* Gradiente de três tons: preto → cinza escuro → azul escuro */
+    border-bottom: 1px solid #30363d;
+    /* Linha separadora sutil na parte inferior */
+    padding: 2rem 2rem 1.5rem;
+    /* Espaçamento interno levemente maior que antes */
+    text-align: center;
+    /* Centraliza o conteúdo */
+    position: relative;
+    /* Necessário para o SVG decorativo ficar posicionado em relação ao header */
+    overflow: hidden;
+    /* Garante que o SVG decorativo não ultrapasse os limites do header */
+}
+
+header h1 {
+    font-size: 1.8rem;
+    /* Tamanho grande para o título principal */
+    color: #58a6ff;
+    /* Azul claro para o título */
+    margin-bottom: 0.5rem;
+    /* Espaço abaixo do título */
+    position: relative;
+    /* Fica acima do SVG decorativo */
+    z-index: 1;
+    /* Garante que o título fique na frente do SVG de fundo */
+}
+
+header p {
+    font-size: 0.9rem;
+    /* Fonte levemente menor que o padrão */
+    color: #8b949e;
+    /* Cinza médio para texto secundário */
+    position: relative;
+    /* Fica acima do SVG decorativo */
+    z-index: 1;
+    /* Garante que o parágrafo fique na frente do SVG de fundo */
+}
+
+.header-circuit {
+    position: absolute;
+    /* Posicionado em relação ao header */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Ocupa todo o espaço do header */
+    z-index: 0;
+    /* Fica atrás de todo o conteúdo do header */
+    pointer-events: none;
+    /* Não interfere com cliques do usuário */
+}
+
+.header-badge {
+    display: inline-block;
+    /* Não ocupa linha inteira */
+    font-size: 0.65rem;
+    /* Fonte bem pequena */
+    font-weight: 700;
+    /* Negrito */
+    letter-spacing: 0.15em;
+    /* Espaçamento entre letras para estilo de badge */
+    color: #3fb950;
+    /* Verde para o badge */
+    border: 1px solid rgba(63, 185, 80, 0.4);
+    /* Borda verde translúcida */
+    background: rgba(63, 185, 80, 0.08);
+    /* Fundo verde bem translúcido */
+    padding: 3px 12px;
+    /* Espaçamento interno */
+    border-radius: 20px;
+    /* Canto arredondado estilo pill */
+    margin-bottom: 1rem;
+    /* Espaço abaixo do badge */
+    position: relative;
+    /* Fica acima do SVG decorativo */
+    z-index: 1;
+    /* Na frente do fundo */
+}
+
+.header-tags {
+    display: flex;
+    /* Flexbox em linha */
+    gap: 8px;
+    /* Espaço entre as tags */
+    justify-content: center;
+    /* Centraliza as tags */
+    flex-wrap: wrap;
+    /* Quebra em nova linha se não couber */
+    margin-top: 1rem;
+    /* Espaço acima das tags */
+    position: relative;
+    /* Fica acima do SVG decorativo */
+    z-index: 1;
+    /* Na frente do fundo */
+}
+
+.header-tag {
+    font-size: 0.75rem;
+    /* Fonte pequena para as tags */
+    color: #8b949e;
+    /* Cinza médio */
+    background: rgba(139, 148, 158, 0.08);
+    /* Fundo cinza bem translúcido */
+    border: 1px solid #30363d;
+    /* Borda sutil */
+    padding: 3px 10px;
+    /* Espaçamento interno */
+    border-radius: 6px;
+    /* Cantos levemente arredondados */
+    font-family: monospace;
+    /* Fonte mono para as tags técnicas */
+}
+
+.tabs {
+    display: flex;
+    /* Organiza as abas em linha horizontal */
+    background: #161b22;
+    /* Fundo da barra de abas */
+    border-bottom: 1px solid #30363d;
+    /* Linha divisória abaixo das abas */
+    padding: 0 2rem;
+    /* Recuo lateral para alinhar com o conteúdo */
+    overflow-x: auto;
+    /* Permite rolagem horizontal se as abas não couberem na tela */
+}
+
+.tab {
+    padding: 1rem 1.5rem;
+    /* Espaçamento interno das abas */
+    cursor: pointer;
+    /* Cursor de mãozinha indicando elemento clicável */
+    border: none;
+    /* Remove borda padrão de botão */
+    background: none;
+    /* Fundo transparente */
+    color: #8b949e;
+    /* Cinza para aba inativa */
+    font-size: 0.9rem;
+    /* Tamanho de fonte das abas */
+    border-bottom: 2px solid transparent;
+    /* Borda inferior invisível — ficará colorida quando ativa */
+    transition: all 0.2s;
+    /* Animação suave de 0.2s em todas as propriedades */
+    white-space: nowrap;
+    /* Impede que o texto da aba quebre em duas linhas */
+    font-family: inherit;
+    /* Herda a fonte definida no body */
+}
+
+.tab:hover {
+    color: #c9d1d9;
+    /* Clareia o texto ao passar o mouse */
+    background: rgba(255, 255, 255, 0.05);
+    /* Fundo levemente visível ao hover */
+}
+
+.tab.active {
+    color: #58a6ff;
+    /* Azul para a aba selecionada */
+    border-bottom-color: #58a6ff;
+    /* Linha azul embaixo indicando aba ativa */
+    font-weight: 600;
+    /* Texto em negrito na aba ativa */
+}
+
+.panel {
+    display: none;
+    /* Painel oculto por padrão */
+    padding: 2rem;
+    /* Espaçamento interno do painel */
+    max-width: 960px;
+    /* Largura máxima para não esticar em telas grandes */
+    margin: 0 auto;
+    /* Centraliza o painel na página */
+}
+
+.panel.active {
+    display: block;
+    /* Torna o painel visível quando a aba correspondente é clicada */
+}
+
+.card {
+    background: #161b22;
+    /* Fundo levemente mais claro que o body */
+    border: 1px solid #30363d;
+    /* Borda sutil ao redor do cartão */
+    border-radius: 10px;
+    /* Cantos arredondados */
+    padding: 1.5rem;
+    /* Espaçamento interno do cartão */
+    margin-bottom: 1.5rem;
+    /* Espaço abaixo de cada cartão */
+}
+
+.section-title {
+    font-size: 0.75rem;
+    /* Fonte pequena para o rótulo de seção */
+    font-weight: 600;
+    /* Negrito */
+    color: #8b949e;
+    /* Cinza médio */
+    letter-spacing: 0.08em;
+    /* Espaçamento entre letras — estilo de label */
+    text-transform: uppercase;
+    /* Texto em maiúsculas */
+    margin-bottom: 1rem;
+    /* Espaço abaixo do título de seção */
+}
+
+.gate-grid {
+    display: grid;
+    /* Layout em grade para os cards de porta */
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    /* Colunas automáticas com mínimo de 110px, crescendo igualmente */
+    gap: 8px;
+    /* Espaço entre os cards da grade */
+    margin-bottom: 1.5rem;
+    /* Espaço abaixo da grade */
+}
+
+.gate-card {
+    border: 1px solid #30363d;
+    /* Borda sutil */
+    border-radius: 8px;
+    /* Cantos arredondados */
+    padding: 12px 8px;
+    /* Espaçamento interno */
+    cursor: pointer;
+    /* Cursor de clique */
+    transition: all 0.15s;
+    /* Animação suave */
+    text-align: center;
+    /* Centraliza o conteúdo */
+    background: #0d1117;
+    /* Fundo levemente mais escuro que o card pai */
+}
+
+.gate-card:hover {
+    background: #1f2937;
+    /* Fundo mais claro ao hover */
+    border-color: #58a6ff;
+    /* Borda azul ao hover */
+}
+
+.gate-card.selected {
+    border-color: #58a6ff;
+    /* Borda azul na porta selecionada */
+    background: #1c2d3f;
+    /* Fundo azulado para indicar seleção */
+}
+
+.gate-sym {
+    font-size: 1.4rem;
+    /* Tamanho maior para o símbolo da porta */
+    font-family: monospace;
+    /* Fonte monoespaçada para símbolos lógicos */
+    color: #8b949e;
+    /* Cinza médio */
+    margin-bottom: 4px;
+    /* Espaço abaixo do símbolo */
+}
+
+.gate-name {
+    font-size: 0.8rem;
+    /* Fonte pequena para o nome da porta */
+    font-weight: 600;
+    /* Negrito */
+    color: #c9d1d9;
+    /* Texto claro */
+}
+
+.toggle-group {
+    display: flex;
+    /* Flexbox em linha */
+    gap: 10px;
+    /* Espaço entre os botões */
+    flex-wrap: wrap;
+    /* Quebra em nova linha se não couber */
+    margin-bottom: 1rem;
+    /* Espaço abaixo */
+}
+
+.toggle-btn {
+    padding: 8px 20px;
+    /* Espaçamento interno */
+    border: 1px solid #30363d;
+    /* Borda padrão */
+    border-radius: 8px;
+    /* Cantos arredondados */
+    background: #0d1117;
+    /* Fundo escuro — estado OFF/0 */
+    color: #8b949e;
+    /* Texto cinza — estado OFF */
+    font-size: 0.9rem;
+    /* Tamanho de fonte */
+    cursor: pointer;
+    /* Cursor de clique */
+    font-family: monospace;
+    /* Fonte mono para os valores 0/1 */
+    transition: all 0.15s;
+    /* Transição suave */
+    font-weight: 600;
+    /* Negrito */
+}
+
+.toggle-btn.on {
+    background: #1a3a1a;
+    /* Fundo verde escuro — estado ON/1 */
+    color: #3fb950;
+    /* Verde claro para o texto */
+    border-color: #3fb950;
+    /* Borda verde */
+}
+
+.result-box {
+    background: #0d1117;
+    /* Fundo escuro */
+    border-radius: 8px;
+    /* Cantos arredondados */
+    padding: 14px 18px;
+    /* Espaçamento interno */
+    margin-top: 1rem;
+    /* Espaço acima */
+    border: 1px solid #30363d;
+    /* Borda sutil */
+}
+
+.result-val {
+    font-size: 2.2rem;
+    /* Fonte grande para destaque do valor de saída */
+    font-weight: 700;
+    /* Negrito máximo */
+    font-family: monospace;
+    /* Fonte monoespaçada */
+}
+
+.result-val.one {
+    color: #3fb950;
+    /* Verde quando a saída é 1 */
+}
+
+.result-val.zero {
+    color: #f85149;
+    /* Vermelho quando a saída é 0 */
+}
+
+.expr-box {
+    font-family: monospace;
+    /* Fonte mono para expressões matemáticas */
+    font-size: 1rem;
+    /* Tamanho padrão */
+    background: #0d1117;
+    /* Fundo escuro */
+    padding: 12px 16px;
+    /* Espaçamento interno */
+    border-radius: 8px;
+    /* Cantos arredondados */
+    margin-top: 8px;
+    /* Espaço acima */
+    color: #79c0ff;
+    /* Azul claro para diferenciar a expressão do texto comum */
+    border: 1px solid #1f3a5a;
+    /* Borda azul escura */
+    word-break: break-all;
+    /* Quebra expressões longas em várias linhas */
+}
+
+/* ================================================================
+    TABELA VERDADE
+   ================================================================ */
+
+table {
+    width: 100%;
+    /* Ocupa toda a largura disponível */
+    border-collapse: collapse;
+    /* Remove espaços duplos entre bordas das células */
+    font-size: 0.85rem;
+    /* Fonte levemente menor */
+}
+
+th {
+    font-size: 0.75rem;
+    /* Fonte pequena no cabeçalho */
+    font-weight: 600;
+    /* Negrito */
+    color: #8b949e;
+    /* Cinza médio */
+    text-align: center;
+    /* Centralizado */
+    padding: 8px;
+    /* Espaçamento interno */
+    border-bottom: 1px solid #30363d;
+    /* Linha separadora abaixo do cabeçalho */
+    background: #161b22;
+    /* Fundo levemente destacado para o cabeçalho */
+}
+
+td {
+    text-align: center;
+    /* Centralizado */
+    padding: 7px 8px;
+    /* Espaçamento interno */
+    border-bottom: 1px solid #21262d;
+    /* Linha divisória entre linhas */
+    font-family: monospace;
+    /* Fonte mono para os valores 0 e 1 */
+}
+
+tr:last-child td {
+    border-bottom: none;
+    /* Remove a borda da última linha da tabela */
+}
+
+td.out1 {
+    color: #3fb950;
+    /* Verde para saída 1 */
+    font-weight: 700;
+    /* Negrito */
+}
+
+td.out0 {
+    color: #f85149;
+    /* Vermelho para saída 0 */
+}
+
+tr.highlighted {
+    background: rgba(88, 166, 255, 0.1);
+    /* Fundo azul translúcido para destacar a linha ativa */
+}
+
+/* Células clicáveis na tabela verdade combinacional */
+td.cell-click {
+    cursor: pointer;
+    /* Cursor de mãozinha indicando que a célula é clicável */
+    transition: background 0.12s, color 0.12s;
+    /* Animação suave ao hover */
+    border-radius: 4px;
+    /* Leve arredondamento */
+    font-weight: 700;
+    /* Negrito */
+}
+
+td.cell-click.val1 {
+    color: #3fb950;
+    /* Verde para valor 1 */
+    background: rgba(63, 185, 80, 0.08);
+    /* Fundo verde translúcido */
+}
+
+td.cell-click.val0 {
+    color: #f85149;
+    /* Vermelho para valor 0 */
+    background: rgba(248, 81, 73, 0.08);
+    /* Fundo vermelho translúcido */
+}
+
+td.cell-click.val1:hover {
+    background: rgba(63, 185, 80, 0.22);
+    /* Fundo mais forte ao hover no valor 1 */
+}
+
+td.cell-click.val0:hover {
+    background: rgba(248, 81, 73, 0.22);
+    /* Fundo mais forte ao hover no valor 0 */
+}
+
+hr {
+    border: none;
+    /* Remove borda padrão */
+    border-top: 1px solid #30363d;
+    /* Linha sutil */
+    margin: 1.2rem 0;
+    /* Espaço acima e abaixo */
+}
+
+input[type="text"] {
+    width: 100%;
+    /* Ocupa toda a largura */
+    padding: 10px 14px;
+    /* Espaçamento interno */
+    border: 1px solid #30363d;
+    /* Borda sutil */
+    border-radius: 8px;
+    /* Cantos arredondados */
+    background: #0d1117;
+    /* Fundo escuro */
+    color: #c9d1d9;
+    /* Texto claro */
+    font-size: 1rem;
+    /* Tamanho padrão */
+    font-family: monospace;
+    /* Fonte mono para expressões */
+}
+
+input[type="text"]:focus {
+    outline: none;
+    /* Remove contorno padrão do navegador ao focar */
+    border-color: #58a6ff;
+    /* Borda azul ao focar no campo */
+}
+
+label {
+    font-size: 0.8rem;
+    /* Fonte pequena */
+    color: #8b949e;
+    /* Cinza médio */
+    display: block;
+    /* Ocupa linha inteira */
+    margin-bottom: 6px;
+    /* Espaço abaixo */
+}
+
+button {
+    padding: 8px 16px;
+    /* Espaçamento interno */
+    border: 1px solid #30363d;
+    /* Borda sutil */
+    border-radius: 8px;
+    /* Cantos arredondados */
+    background: none;
+    /* Fundo transparente */
+    color: #c9d1d9;
+    /* Texto claro */
+    font-size: 0.85rem;
+    /* Fonte levemente menor */
+    cursor: pointer;
+    /* Cursor de clique */
+    font-family: inherit;
+    /* Herda fonte do body */
+    transition: background 0.15s;
+    /* Animação suave no hover */
+}
+
+button:hover {
+    background: #1f2937;
+    /* Fundo levemente mais claro ao hover */
+}
+
+button.primary {
+    background: #1f6feb;
+    /* Azul forte para botão principal */
+    color: white;
+    /* Texto branco */
+    border-color: #1f6feb;
+    /* Borda da mesma cor do fundo */
+    font-weight: 600;
+    /* Negrito */
+}
+
+button.primary:hover {
+    background: #388bfd;
+    /* Azul mais claro ao hover no botão principal */
+}
+
+button.ff-active {
+    background: #1f6feb;
+    /* Azul para o flip-flop selecionado */
+    color: white;
+    /* Texto branco */
+    border-color: #1f6feb;
+    /* Borda da mesma cor */
+    font-weight: 600;
+    /* Negrito */
+}
+
+.flip-state {
+    display: flex;
+    /* Flexbox em linha */
+    gap: 2rem;
+    /* Espaço entre os estados Q e Q-barra */
+    align-items: center;
+    /* Alinha verticalmente ao centro */
+    flex-wrap: wrap;
+    /* Quebra se necessário */
+    margin-top: 1rem;
+    /* Espaço acima */
+}
+
+.state-bit {
+    font-family: monospace;
+    /* Fonte mono */
+    font-size: 2rem;
+    /* Fonte grande para destaque */
+    font-weight: 700;
+    /* Negrito */
+}
+
+.ff-log {
+    font-size: 0.8rem;
+    /* Fonte pequena */
+    font-family: monospace;
+    /* Fonte mono */
+    padding: 5px 0;
+    /* Espaçamento vertical */
+    border-bottom: 1px solid #21262d;
+    /* Linha divisória entre entradas do histórico */
+    color: #8b949e;
+    /* Cinza médio */
+}
+
+.badge {
+    display: inline-block;
+    /* Não ocupa linha inteira */
+    font-size: 0.75rem;
+    /* Fonte pequena */
+    padding: 3px 10px;
+    /* Espaçamento interno */
+    border-radius: 6px;
+    /* Cantos arredondados */
+    font-weight: 600;
+    /* Negrito */
+}
+
+.badge-red {
+    background: rgba(248, 81, 73, 0.15);
+    /* Fundo vermelho translúcido */
+    color: #f85149;
+    /* Texto vermelho */
+    border: 1px solid rgba(248, 81, 73, 0.4);
+    /* Borda vermelha */
+}
+
+/* ================================================================
+    PASSO A PASSO EXPLICATIVO
+   ================================================================ */
+
+.step-wrap {
+    display: flex;
+    /* Flexbox em coluna */
+    flex-direction: column;
+    /* Empilha os passos verticalmente */
+    gap: 8px;
+    /* Espaço entre os passos */
+}
+
+.step-box {
+    border-radius: 8px;
+    /* Cantos arredondados */
+    overflow: hidden;
+    /* Esconde o que ultrapassar as bordas arredondadas */
+    border: 1px solid #30363d;
+    /* Borda sutil ao redor do bloco de passo */
+}
+
+.step-head {
+    display: flex;
+    /* Flexbox em linha */
+    align-items: center;
+    /* Alinha verticalmente ao centro */
+    gap: 10px;
+    /* Espaço entre o número e o título */
+    padding: 8px 12px;
+    /* Espaçamento interno do cabeçalho do passo */
+    background: #0d1117;
+    /* Fundo escuro para o cabeçalho */
+}
+
+.step-num-badge {
+    width: 22px;
+    /* Largura fixa do badge circular */
+    height: 22px;
+    /* Altura fixa — igual à largura para ficar redondo */
+    border-radius: 50%;
+    /* Torna o elemento redondo */
+    background: #1f6feb;
+    /* Azul para o número do passo */
+    color: #fff;
+    /* Texto branco */
+    font-size: 11px;
+    /* Fonte pequena */
+    font-weight: 700;
+    /* Negrito */
+    display: flex;
+    /* Flexbox para centralizar o número */
+    align-items: center;
+    /* Centraliza verticalmente */
+    justify-content: center;
+    /* Centraliza horizontalmente */
+    flex-shrink: 0;
+    /* Impede que o badge encolha */
+}
+
+.step-title {
+    font-size: 12px;
+    /* Fonte pequena para o título do passo */
+    font-weight: 600;
+    /* Negrito */
+    color: #c9d1d9;
+    /* Texto claro */
+}
+
+.step-body {
+    padding: 10px 13px;
+    /* Espaçamento interno do corpo do passo */
+    background: #161b22;
+    /* Fundo levemente mais claro que o cabeçalho */
+    font-size: 13px;
+    /* Fonte levemente menor */
+    color: #8b949e;
+    /* Cinza médio */
+    line-height: 1.75;
+    /* Espaçamento entre linhas para melhor leitura */
+}
+
+.step-body p {
+    margin-bottom: 5px;
+    /* Espaço abaixo de cada parágrafo no corpo do passo */
+}
+
+.step-body p:last-child {
+    margin-bottom: 0;
+    /* Remove o espaço abaixo do último parágrafo */
+}
+
+.step-body .hi {
+    font-weight: 700;
+    /* Negrito para nomes de variáveis */
+    color: #79c0ff;
+    /* Azul claro */
+    font-family: monospace;
+    /* Fonte mono */
+}
+
+.step-body .v1 {
+    color: #3fb950;
+    /* Verde para resultado 1 */
+    font-weight: 700;
+    font-family: monospace;
+}
+
+.step-body .v0 {
+    color: #f85149;
+    /* Vermelho para resultado 0 */
+    font-weight: 700;
+    font-family: monospace;
+}
+
+.step-body .vhi {
+    color: #3fb950;
+    /* Verde para "HIGH" na conclusão */
+    font-weight: 700;
+}
+
+.step-body .vlo {
+    color: #f85149;
+    /* Vermelho para "LOW" na conclusão */
+    font-weight: 700;
+}
+
+.step-body .box1 {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(63, 185, 80, 0.15);
+    /* Fundo verde translúcido para valor 1 */
+    color: #3fb950;
+    border: 1px solid rgba(63, 185, 80, 0.35);
+    margin: 0 2px;
+}
+
+.step-body .box0 {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(248, 81, 73, 0.15);
+    /* Fundo vermelho translúcido para valor 0 */
+    color: #f85149;
+    border: 1px solid rgba(248, 81, 73, 0.35);
+    margin: 0 2px;
+}
+
+.step-body .arrow-line {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 5px 0;
+    padding: 6px 10px;
+    background: #0d1117;
+    /* Fundo escuro para a linha de cálculo */
+    border-radius: 6px;
+    font-family: monospace;
+    font-size: 13px;
+}
+
+.step-body .arrow-line .arr {
+    color: #8b949e;
+    /* Cinza médio para as setas → e = */
+    font-size: 15px;
+}
+
+.step-body .note-box {
+    padding: 7px 11px;
+    border-radius: 6px;
+    background: rgba(240, 196, 64, 0.08);
+    /* Fundo amarelo translúcido para as dicas */
+    border: 1px solid rgba(240, 196, 64, 0.3);
+    font-size: 12px;
+    color: #f0c040;
+    /* Texto amarelo para as dicas */
+    margin-top: 6px;
+    line-height: 1.6;
+}
+
+.step-body .truth-mini {
+    width: auto !important;
+    /* Largura automática para a mini tabela verdade */
+    margin-top: 6px;
+}
+
+.step-body .truth-mini th {
+    font-size: 11px;
+    padding: 4px 10px;
+    background: #0d1117;
+}
+
+.step-body .truth-mini td {
+    padding: 4px 10px;
+}
+
+.step-body .truth-mini tr.hl td {
+    background: rgba(88, 166, 255, 0.13);
+    /* Fundo azul para linha destacada na mini tabela */
+    color: #58a6ff;
+    font-weight: 700;
+}
+
+.step-body .truth-mini td.t1 {
+    color: #3fb950;
+    /* Verde para valor 1 na mini tabela */
+    font-weight: 700;
+}
+
+.step-body .truth-mini td.t0 {
+    color: #f85149;
+    /* Vermelho para valor 0 na mini tabela */
+}
+
+.step-conclusion {
+    padding: 12px 16px;
+    /* Espaçamento interno */
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 4px;
+    text-align: center;
+    border: 1px solid;
+    /* Cor da borda definida pelas classes .one e .zero */
+}
+
+.step-conclusion.one {
+    background: rgba(63, 185, 80, 0.1);
+    /* Fundo verde para conclusão com saída 1 */
+    color: #3fb950;
+    border-color: rgba(63, 185, 80, 0.35);
+}
+
+.step-conclusion.zero {
+    background: rgba(248, 81, 73, 0.1);
+    /* Fundo vermelho para conclusão com saída 0 */
+    color: #f85149;
+    border-color: rgba(248, 81, 73, 0.35);
+}
+
+/* ================================================================
+    ABA EDUCATIVA
+   ================================================================ */
+
+.edu-text {
+    font-size: 0.9rem;
+    /* Tamanho de fonte confortável para leitura */
+    color: #c9d1d9;
+    line-height: 1.7;
+    /* Espaçamento entre linhas para melhor leitura */
+    margin-bottom: 1rem;
+}
+
+.highlight {
+    color: #3fb950;
+    /* Verde para destacar valores importantes */
+    font-weight: 600;
+}
+
+.highlight-red {
+    color: #f85149;
+    /* Vermelho para alertas e estados inválidos */
+    font-weight: 600;
+}
+
+.edu-gate-list {
+    display: grid;
+    /* Layout em grade */
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    /* Colunas automáticas com mínimo de 260px */
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.edu-gate-item {
+    background: #0d1117;
+    /* Fundo mais escuro para diferenciar do card pai */
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+.edu-gate-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 0.75rem;
+}
+
+.edu-sym {
+    font-family: monospace;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #79c0ff;
+    /* Azul claro para o nome da porta */
+}
+
+.edu-tag {
+    font-size: 0.75rem;
+    color: #8b949e;
+    background: #161b22;
+    padding: 2px 8px;
+    border-radius: 4px;
+    border: 1px solid #30363d;
+}
+
+.edu-formula {
+    font-family: monospace;
+    font-size: 0.95rem;
+    color: #79c0ff;
+    /* Azul claro para as fórmulas */
+    background: #161b22;
+    padding: 6px 10px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    border-left: 3px solid #58a6ff;
+    /* Barra azul à esquerda estilo código */
+}
+
+.edu-truth {
+    margin-top: 10px;
+    overflow-x: auto;
+}
+
+.edu-truth table {
+    width: auto;
+    /* Largura automática para mini tabelas */
+    min-width: 120px;
+}
+
+.edu-props {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.edu-prop-item {
+    background: #0d1117;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+.edu-prop-title {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #8b949e;
+    text-transform: uppercase;
+    /* Maiúsculas para o título da propriedade */
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+}
+
+/* ================================================================
+    TABELA INTERATIVA (ABA EDUCATIVA)
+   ================================================================ */
+
+.inter-cell {
+    cursor: pointer;
+    /* Cursor de mãozinha indicando que a célula é clicável */
+    font-family: monospace;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: all 0.15s;
+    /* Animação suave ao clicar */
+    border-radius: 4px;
+    min-width: 40px;
+    /* Largura mínima para facilitar o clique */
+}
+
+.inter-cell-zero {
+    color: #f85149;
+    /* Vermelho para valor 0 */
+    background: rgba(248, 81, 73, 0.08);
+}
+
+.inter-cell-zero:hover {
+    background: rgba(248, 81, 73, 0.2);
+    /* Fundo mais forte ao hover */
+}
+
+.inter-cell-one {
+    color: #3fb950;
+    /* Verde para valor 1 */
+    background: rgba(63, 185, 80, 0.08);
+}
+
+.inter-cell-one:hover {
+    background: rgba(63, 185, 80, 0.2);
+    /* Fundo mais forte ao hover */
+}
+
+select {
+    padding: 8px 10px;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    background: #0d1117;
+    /* Fundo escuro do select */
+    color: #c9d1d9;
+    font-size: 0.9rem;
+    font-family: inherit;
+    cursor: pointer;
+    margin-top: 6px;
+    display: block;
+}
+
+/* ================================================================
+    DIAGRAMA DE ESTADOS
+   ================================================================ */
+
+.states-legend {
+    display: flex;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+    margin-top: 0.8rem;
+    font-size: 0.8rem;
+}
+
+.states-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #8b949e;
+}
+
+.states-legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    /* Círculo da legenda */
+    flex-shrink: 0;
+}
+
+/* ================================================================
+    RESPONSIVIDADE PARA TELAS MENORES
+   ================================================================ */
+
+@media (max-width: 600px) {
+
+    .panel {
+        padding: 1rem;
+        /* Reduz o espaçamento em telas pequenas */
+    }
+
+    header h1 {
+        font-size: 1.3rem;
+        /* Reduz o título em mobile */
+    }
+
+    .tabs {
+        padding: 0 0.5rem;
+        /* Reduz o padding das abas em mobile */
+    }
+}
