@@ -82,4 +82,4 @@ Durante o desenvolvimento foram utilizados conceitos como:
 
 1. Baixe ou clone o repositório
 2. Abra o arquivo `index.html` no navegador (não é necessário servidor)
-3. Ou acesse o link online: https://gustavobenicio-dev.github.io/simulador-circuitos-logicos/"# simulador-circuitos-logicos" 
+3. Ou acesse o link online: https://gustavobenicio-dev.github.io/simulador-circuitos-logicos/ "# simulador-circuitos-logicos"
